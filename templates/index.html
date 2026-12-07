@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HealthCare AI – Smart Healthcare Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%232b8fd6'/><path d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='white'/></svg>">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="14" fill="#2b8fd6"/>
+          <path d="M20 10h8v10h10v8H28v10h-8V28H10v-8h10z" fill="#fff"/>
+          <circle cx="36" cy="12" r="5" fill="#bfe3fa" stroke="#2b8fd6" stroke-width="2"/>
+        </svg>
+        <div>
+          <h1>HealthCare AI</h1>
+          <p>Smart Healthcare Assistant</p>
+        </div>
+      </div>
+      <button id="clearBtn" class="btn-clear" type="button">Clear chat</button>
+    </header>
+
+    <div id="emergency" class="emergency" role="alert" hidden>
+      <strong>This may be an emergency.</strong> Contact your local emergency services right now. Do not wait for a chat reply.
+      <button type="button" id="dismissEmergency" aria-label="Dismiss">×</button>
+    </div>
+
+    <main id="chat" class="chat" aria-live="polite"></main>
+
+    <footer class="composer">
+      <form id="form" autocomplete="off">
+        <textarea id="input" rows="1" maxlength="1000" placeholder="Ask about symptoms, hygiene, nutrition, first aid…" aria-label="Your message"></textarea>
+        <button id="send" type="submit" aria-label="Send message">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11.5 20.5 4 13 21.5l-2.3-7.2z" fill="currentColor"/></svg>
+        </button>
+      </form>
+      <p class="disclaimer">General information only. Not a replacement for professional medical advice. In an emergency, call your local emergency number.</p>
+    </footer>
+  </div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
